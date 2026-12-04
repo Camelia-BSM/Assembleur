@@ -1,17 +1,30 @@
 SECTION     .data
-    message:  db "HELLO", 10
+    message:  db "CA BOUM ICI!", 10
     msgLen:   equ $-message
 
 SECTION    .text
     GLOBAL    _start
 
 _start:
-    mov       rax, 1                  ; system call for write
-    mov       rdi, 1                  ; file handle 1 is stdout
-    mov       rsi, message            ; address of string to output
-    mov       rdx, msgLen             ; number of bytes
-    syscall                           ; invoke operating system to do the write
-
+    mov       r8, 0
+boucle:
+    cmp       byte [message+r8], 'A'
+    jl        pas_un_char
+    cmp       byte [message+r8], 'Z'
+    jg        pas_un_char
+    mov       al, 'Z'
+    sub       al, [message+r8]
+    add       al, 'A'
+    mov       [message+r8], al
+pas_un_char:
+    inc       r8
+    cmp       r8, msgLen
+    jl        boucle
+    mov       rax, 1
+    mov       rdi, 1
+    mov       rsi, message
+    mov       rdx, msgLen
+    syscall
     mov       rax, 60
     mov       rdi, 0
     syscall
