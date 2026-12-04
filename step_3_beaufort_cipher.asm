@@ -1,7 +1,8 @@
 SECTION     .data
-    message:  db "HELLO WORLD", 10
-    msgLen:   equ $-message
-    key:      db 'D'
+    message:      db "HELLO WORLD", 10
+    msgLen:       equ $-message
+    keyString:    db "DIANA"
+    ksLen:        equ $-keyString
 
 SECTION    .text
     GLOBAL    _start
@@ -14,7 +15,8 @@ boucle:
     jl        pas_un_char
     cmp       byte [message+r8], 'Z'
     jg        pas_un_char
-    mov       al, [key]
+    mov       al, byte [keyString+r8]
+    cmp       al, 
     sub       al, [message+r8]
     cmp       al, 0
     jge       signe_ok
