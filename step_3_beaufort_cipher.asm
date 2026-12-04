@@ -1,5 +1,5 @@
 SECTION     .data
-    message:      db "HELLO WORLD", 10
+    message:      db "HELLO WORLD!", 10
     msgLen:       equ $-message
     keyString:    db "DIANA"
     ksLen:        equ $-keyString
@@ -9,14 +9,19 @@ SECTION    .text
 
 _start:
     mov       r8, 0
+    mov       r9, 0
     
 boucle:
     cmp       byte [message+r8], 'A'
     jl        pas_un_char
     cmp       byte [message+r8], 'Z'
     jg        pas_un_char
-    mov       al, byte [keyString+r8]
-    cmp       al, 
+    mov       al, byte [keyString+r9]
+    cmp       r9, ksLen-1
+    jne       key_signe_ok
+    mov       r9, -1
+key_signe_ok:
+    inc       r9
     sub       al, [message+r8]
     cmp       al, 0
     jge       signe_ok
