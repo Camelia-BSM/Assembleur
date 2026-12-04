@@ -7,6 +7,7 @@ SECTION    .text
 
 _start:
     mov       r8, 0
+    
 boucle:
     cmp       byte [message+r8], 'A'
     jl        pas_un_char
@@ -20,11 +21,13 @@ pas_un_char:
     inc       r8
     cmp       r8, msgLen
     jl        boucle
+
     mov       rax, 1
     mov       rdi, 1
     mov       rsi, message
     mov       rdx, msgLen
     syscall
+
     mov       rax, 60
     mov       rdi, 0
     syscall
